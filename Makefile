@@ -1,20 +1,18 @@
 # Makefile because why not (better start somewhere)
-CC := arm-linux-gnu
-
-CFLAGS := -nostdlib -static  -march=armv6 -mfpu=vfp -mfloat-abi=soft
+FLAGS := --target=arm-linux-gnueabi -nostdlib -static -fuse-ld=lld -march=armv6 -mfpu=vfp -mfloat-abi=soft -marm
 
 TARGET := main
 SOURCE := $(wildcard *.s)
 OBJECTS := $(patsubst %s,%o, $(SOURCE))
 
 $(TARGET): $(OBJECTS)
-	$(CC)-gcc $(CFLAGS) -o $@ $^
+	clang $(FLAGS) $^ -o $@
 
 assemble: $(TARGET)
 
 %.o: %.s
-	$(CC)-as -o $@ $<
+	clang $(FLAGS) -c $< -o $@
 
-run: assemble
+run: $(TARGET)
 	qemu-arm $(TARGET)
 

@@ -1,3 +1,5 @@
+.syntax unified
+
 .text
 .global print
 .arm
@@ -35,6 +37,7 @@ print:
 .equ OUT_MEM_CODE, 2
 .equ CHUNK_NO_BOUND_CODE, 2
 
+.thumb
 .global fatal_error
 .align 1
 .thumb_func
